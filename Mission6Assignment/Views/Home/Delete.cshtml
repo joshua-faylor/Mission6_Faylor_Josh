@@ -1,0 +1,20 @@
+@model MovieForm
+
+@{
+}
+
+
+<h2>Confirm Deletion</h2>
+<br>
+<p>Are you sure you want to delete this movie?</p>
+<h3>@Model.Title</h3>
+
+
+<!-- form that has a hidden input that helps identify which record to potentially delete-->
+<form method="post">
+    <input type="hidden" asp-for="MovieId">
+    
+    <!-- delete and cancel buttons -->
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a class="btn btn-info" asp-controller="Home" asp-action="MovieList">Cancel</a>
+</form>

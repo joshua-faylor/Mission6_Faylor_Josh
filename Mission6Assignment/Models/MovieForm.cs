@@ -3,9 +3,9 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Mission6Assignment.Models;
 
+// model for the movies table in the database
 public class MovieForm
 {
-    // model for the movies table in the database
     [Key]
     [Required]
     public int MovieId { get; set; }

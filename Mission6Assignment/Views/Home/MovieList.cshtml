@@ -1,12 +1,10 @@
 @using Microsoft.AspNetCore.Http.Features
-@model List<Movie>
+@model List<MovieForm>
 
 @{
 }
 
-
-
-<table class="table-bordered">
+<table class="table table-bordered">
     
     <!-- Create a table heading -->
     <thead class="fw-bold">
@@ -28,14 +26,19 @@
     {
         <tbody>
         <tr>
-            <td>@x.Category</td>
+            <td>@x.Category?.CategoryName</td>
             <td>@x.Title</td>
+            <td>@x.Year</td>
             <td>@x.Director</td>
             <td>@x.Rating</td>
             <td>@x.Edited</td>
             <td>@x.LentTo</td>
-            <td>@x.CopedToPlex</td>
+            <td>@x.CopiedToPlex</td>
             <td>@x.Notes</td>
+            
+            <!-- edit and delete buttons-->
+            <td><a class="btn btn-info" asp-controller="Home" asp-action="Edit" asp-route-id="@x.MovieId">Edit</a></td>
+            <td><a class="btn btn-danger" asp-controller="Home" asp-action="Delete" asp-route-id="@x.MovieId">Delete</a></td>
         </tr>
         </tbody>
     }

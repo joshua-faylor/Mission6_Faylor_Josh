@@ -4,11 +4,19 @@
 <br>
 
 <form method="post">
-    <label asp-for="Category">Category</label>
-    <input asp-for="Category"/>
+    <!-- hide primary key from the user-->
+    <input type="hidden" asp-for="MovieId">
 
+    <!-- pull category names from the database and display in the select dropdown-->
+    <select asp-for="CategoryId">
+        <option value="">Select a Category</option>
+        @foreach (Category c in ViewBag.Categories)
+        {
+            <option value="@c.CategoryId">@c.CategoryName</option>
+        }
+    </select>
     <br>
-    
+
     <label asp-for="Title">Title</label>
     <input asp-for="Title"/>
 
@@ -16,7 +24,7 @@
 
     <label asp-for="Year">Year</label>
     <input asp-for="Year"/>
-    
+
     <br>
 
     <label asp-for="Director">Director</label>
@@ -41,17 +49,28 @@
     </select>
 
     <br>
-    
+
     <label asp-for="LentTo">Lent To</label>
     <input asp-for="LentTo"/>
 
     <br>
-    
+
+    <label asp-for="CopiedToPlex">Copied to Plex</label>
+    <select asp-for="CopiedToPlex">
+        <option value="true">Yes</option>
+        <option value="false">No</option>
+    </select>
+
+    <br>
+
     <label asp-for="Notes">Notes</label>
     <input asp-for="Notes"/>
 
     <br>
-    
+
     <button type="submit">Submit Movie Form</button>
-    
+
+    <!-- display error messages -->
+    <div asp-validation-summary="All"></div>
+
 </form>
